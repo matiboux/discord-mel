@@ -23,39 +23,21 @@ jobs:
     steps:
       # Checkout the repository under $GITHUB_WORKSPACE
       - name: Checkout the project
-        uses: actions/checkout@v2
+        uses: actions/checkout@v7
+
+      # Setup pnpm & Node.js
+      - name: Setup Node
+        uses: ./.github/actions/setup-node
 
       # Setup to publish to npm
-      - name: Install Node.js v16.x
-        uses: actions/setup-node@v2
+      - name: Configure npm registry
+        uses: actions/setup-node@v7
         with:
-          node-version: '16.x'
+          node-version: 24
           registry-url: 'https://registry.npmjs.org'
 
-      - name: Check Node.js version
-        run: node --version
-
-      - name: Check npm version
-        run: npm --version
-
-      - name: Clean install the project
-        run: npm clean-install
-
       - name: Publish the project
-        run: npm publish
+        run: pnpm publish --no-git-checks
+        working-directory: app
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-
-      # # Setup to publish to GitHub Packages
-      # - name: Log in to GitHub npm Registry
-      #   uses: actions/setup-node@v2
-      #   with:
-      #     node-version: '12.x'
-      #     registry-url: 'https://npm.pkg.github.com'
-      #     scope: '@matiboux'
-
-      # - run: npm clean-install
-
-      # - run: npm publish
-      #   env:
-      #     NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
