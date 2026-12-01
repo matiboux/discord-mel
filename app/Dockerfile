@@ -51,7 +51,7 @@ RUN --mount=type=cache,id=npm,target=/root/.npm \
 FROM node_build_base AS deps_base
 
 # Copy build configuration
-COPY --link ./package.json ./pnpm-lock.yaml ./
+COPY --link ./package.json ./pnpm-lock.yaml ./pnpm-workspace.yaml ./
 
 # --
 # Deps dev stage
