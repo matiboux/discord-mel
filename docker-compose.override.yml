@@ -15,12 +15,12 @@ services:
           path: ./app/Dockerfile
         # Application build files
         - action: rebuild
-          path: ./app/app/package.json
+          path: ./app/package.json
         - action: rebuild
-          path: ./app/app/package-lock.json
+          path: ./app/package-lock.json
         # Application source code
         - action: sync+restart
-          path: ./app/app
+          path: ./app
           target: /app
           ignore:
             - node_modules/

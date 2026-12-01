@@ -15,5 +15,5 @@ services:
     # Deploy override
     environment: !reset []
     volumes:
-      - ./app/app:/app
+      - ./app:/app
     ports: !reset []
