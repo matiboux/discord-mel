@@ -1,52 +1,50 @@
 # -- Generic rules:
 
 # Environment files
-.env*.local
+**/.env*.local*
 
 # Temporary files
-._*
-*.cache
-*.log*
-*.swp
-*~
+**/._*
+**/*.cache
+**/*.log*
+**/*.swp
+**/*~
 
 # System files
-.DS_Store
-Thumbs.db
+**/.DS_Store
+**/Thumbs.db
 
 # -- Editor rules:
 
 # VS Code
-.vscode/**/*
-!.vscode/extensions.json
+**/.vscode/
 
 # Jetbrains
-.idea/
+**/.idea/
 
 # Other
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
+**/*.njsproj
+**/*.ntvs*
+**/*.sln
+**/*.suo
+**/*.sw?
 
 # -- Application rules:
 
 # Node.js
-node_modules/
-dist/
+**/.pnpm-store/
+**/dist/
+**/node_modules/
+**/tsconfig*.tsbuildinfo
 
-# Application environment files
-*/**/.env*
+# -- Service rules:
 
-# Application configuration files
-config.json
+# All services
+data/
+**/.env*
 
-# -- Specific to dockerignore:
+# -- Docker rules:
 
 # Docker configuration files
 Dockerfile
 docker-compose*.yml
-
-# Dotfiles
-.*
