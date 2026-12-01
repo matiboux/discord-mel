@@ -1,4 +1,4 @@
-import Discord from 'discord.js'
+import * as Discord from 'discord.js'
 
 import ChannelMessageListener from '../ChannelMessageListener.js'
 import AbstractHandlerEvents from './AbstractHandlerEvents.js'
@@ -7,7 +7,7 @@ type CollectFunction = (listener: ChannelMessageListener, message: Discord.Messa
 
 type DisposeFunction = (listener: ChannelMessageListener, message: Discord.Message) => void
 
-type EndFunction = (listener: ChannelMessageListener, collected: Discord.Collection<string, Discord.Message>, reason: string) => void
+type EndFunction = (listener: ChannelMessageListener, collected: Discord.ReadonlyCollection<string, Discord.Message>, reason: string) => void
 
 type DeleteFunction = (listener: ChannelMessageListener) => void
 

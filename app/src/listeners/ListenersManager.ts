@@ -1,4 +1,4 @@
-import Discord from 'discord.js'
+import * as Discord from 'discord.js'
 
 import Translator from '../Translator.js'
 import Logger from '../logger/Logger.js'

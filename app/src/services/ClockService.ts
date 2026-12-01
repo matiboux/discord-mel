@@ -17,7 +17,7 @@ class ClockService extends Service
 
 	public readonly TICKS_HOUR: number
 
-	protected intervalTimer?: NodeJS.Timer = undefined
+	protected intervalTimer?: ReturnType<typeof setInterval> = undefined
 
 	/**
 	 * Ticks counter for the scheduler

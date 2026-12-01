@@ -1,4 +1,4 @@
-import Discord from 'discord.js'
+import * as Discord from 'discord.js'
 import { Snowflake } from 'discord-api-types/v9'
 
 import DBListener from '../../state/db/types/DBListener.js'

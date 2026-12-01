@@ -1,4 +1,4 @@
-import Discord from 'discord.js'
+import * as Discord from 'discord.js'
 import DiscordAPITypes from 'discord-api-types/v9'
 
 import AbstractCommand from './commands/AbstractCommand.js'

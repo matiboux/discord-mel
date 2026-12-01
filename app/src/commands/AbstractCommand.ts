@@ -1,5 +1,6 @@
 import { SlashCommandBuilder, ContextMenuCommandBuilder } from '@discordjs/builders'
-import Discord, { PermissionResolvable } from 'discord.js'
+import * as Discord from 'discord.js'
+import { PermissionResolvable } from 'discord.js'
 
 import Mel from '../Mel.js'
 import AbstractHandler from '../listeners/handler/AbstractHandler.js'
