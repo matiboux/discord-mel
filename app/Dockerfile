@@ -16,7 +16,7 @@ ARG UID=1001
 # --
 # Upstream images
 
-FROM node:24-slim AS node_upstream
+FROM node:25-slim AS node_upstream
 
 
 # --
