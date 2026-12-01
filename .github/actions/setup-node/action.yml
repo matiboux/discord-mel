@@ -18,7 +18,6 @@ runs:
     - name: Install pnpm
       uses: pnpm/action-setup@v6
       with:
-        version: 12
         package_json_file: ${{ inputs.working-directory }}/package.json
 
     - name: Install Node
