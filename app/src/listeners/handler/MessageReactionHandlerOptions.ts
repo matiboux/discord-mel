@@ -14,7 +14,7 @@ class MessageReactionHandlerOptions implements Discord.ReactionCollectorOptions
 
 	public maxUsers?: number
 
-	public store: boolean = false
+	public store = false
 
 	public setTime(time?: number): this
 	{

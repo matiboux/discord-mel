@@ -25,7 +25,7 @@ class AbstractCommand
 	/** Components (interactions) */
 	public readonly componentIds: Set<string> = new Set<string>()
 
-	public guildOnly: boolean = false
+	public guildOnly = false
 	public permissions: Discord.PermissionsBitField = new Discord.PermissionsBitField()
 
 	/** Listerners handlers */
@@ -111,7 +111,7 @@ class AbstractCommand
 	 * @param {Discord.Message | Discord.BaseInteraction} object
 	 * @param {boolean} reply
 	 */
-	public async onNotAllowed(object: Discord.Message | Discord.BaseInteraction, reply: boolean = true)
+	public async onNotAllowed(object: Discord.Message | Discord.BaseInteraction, reply = true)
 	{
 		if (reply && (object instanceof Discord.Message
 		              || object instanceof Discord.CommandInteraction))
@@ -130,7 +130,7 @@ class AbstractCommand
 	 * @param {Discord.Message | Discord.BaseInteraction} object
 	 * @param {boolean} reply
 	 */
-	public async onError(object: Discord.Message | Discord.BaseInteraction, reply: boolean = true)
+	public async onError(object: Discord.Message | Discord.BaseInteraction, reply = true)
 	{
 		if (reply && (object instanceof Discord.Message
 		              || object instanceof Discord.CommandInteraction))

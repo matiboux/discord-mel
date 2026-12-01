@@ -19,9 +19,9 @@ class Logger implements ILogger
 	private stream?: fs.WriteStream
 
 	private level: LogLevel = LogLevel.INFO
-	private levelStrLength: number = 0
+	private levelStrLength = 0
 
-	private printConsole: boolean = true
+	private printConsole = true
 
 	private logColors: Map<LogLevel, (x: string) => string>
 

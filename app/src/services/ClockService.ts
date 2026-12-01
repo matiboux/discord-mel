@@ -22,11 +22,11 @@ class ClockService extends Service
 	/**
 	 * Ticks counter for the scheduler
 	 */
-	protected ticks: number = 0
+	protected ticks = 0
 
-	protected hoursTicks: number = 0
+	protected hoursTicks = 0
 
-	protected minutesTicks: number = 0
+	protected minutesTicks = 0
 
 	public constructor(name: string, config?: ServiceConfigType, bot?: Mel)
 	{

@@ -7,7 +7,7 @@ class ServiceConfigType extends AbstractConfigType
 	/**
 	 * Whether or not the service is to be enabled.
 	 */
-	public enabled: boolean = true
+	public enabled = true
 }
 
 export default ServiceConfigType

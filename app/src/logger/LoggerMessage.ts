@@ -5,10 +5,10 @@ type StringFunction = (x: string) => string
 
 class LoggerMessage
 {
-	protected paddingLength: number = 0
-	protected prefix: string = ''
+	protected paddingLength = 0
+	protected prefix = ''
 
-	protected message: string = ''
+	protected message = ''
 
 	public addPrefix(string: any, filter?: StringFunction): this
 	{

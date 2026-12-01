@@ -21,7 +21,7 @@ class Hook
 		this.translator = this.bot?.translator || new Translator()
 	}
 
-    public add(callback: Function, priority: number = 10): Hook
+    public add(callback: Function, priority = 10): Hook
 	{
 		if (!Array.isArray(this.callbacks[priority]))
 		{
@@ -32,7 +32,7 @@ class Hook
 		return this
     }
 
-    public remove(callback: Function, priority: number = 10): void
+    public remove(callback: Function, priority = 10): void
 	{
 		if (!Array.isArray(this.callbacks[priority]))
 		{

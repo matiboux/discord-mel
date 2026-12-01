@@ -22,12 +22,12 @@ class HooksManager
 		return newHook
 	}
 
-	public add(name: string, callback: Function, priority: number = 10): Hook
+	public add(name: string, callback: Function, priority = 10): Hook
 	{
 		return this.get(name).add(callback, priority)
 	}
 
-	public remove(name: string, callback: Function, priority: number = 10): void
+	public remove(name: string, callback: Function, priority = 10): void
 	{
 		this.hooks.get(name)?.remove(callback, priority)
 	}

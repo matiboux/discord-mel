@@ -165,7 +165,7 @@ class MessageComponentListener extends AbstractListener
 		this.bot.listeners.delete(this.id)
 	}
 
-	public end(reason: string = 'user'): void
+	public end(reason = 'user'): void
 	{
 		this.collector.stop(reason)
 		super.end(reason)

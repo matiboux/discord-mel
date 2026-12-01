@@ -8,7 +8,7 @@ abstract class AbstractService implements ServiceInterface
 {
 	public readonly name: string
 
-	private enabled: boolean = false
+	private enabled = false
 
 	protected bot?: Mel
 	protected logger: Logger

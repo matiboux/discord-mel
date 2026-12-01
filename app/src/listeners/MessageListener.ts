@@ -126,7 +126,7 @@ class MessageListener extends AbstractListener
 		}
 	}
 
-	public end(reason: string = 'user'): void
+	public end(reason = 'user'): void
 	{
 		try
 		{

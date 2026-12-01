@@ -14,7 +14,7 @@ abstract class AbstractState<DB extends IBaseDB>
 
 	protected _db!: DB
 
-	protected accessed: boolean = false
+	protected accessed = false
 
 	public constructor(stateFile?: string, charset: BufferEncoding = 'utf8')
 	{
@@ -68,7 +68,7 @@ abstract class AbstractState<DB extends IBaseDB>
 			this.save()
 	}
 
-	public async save(forceSave: boolean = false): Promise<void>
+	public async save(forceSave = false): Promise<void>
 	{
 		if (!this.stateFile)
 			throw new Error('State file not found')
