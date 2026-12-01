@@ -1,11 +1,11 @@
 # Services definition for building & deploying
 
+name: discord-mel
+
 services:
 
   app:
-    # Build
-    image: ${IMAGES_PREFIX:-app}:${IMAGES_TAG:-latest}
-    build:
-      context: ./app
-      dockerfile: ./Dockerfile
-      target: app_prod
+    # Extend
+    extends:
+      file: ./app/docker-compose.yml
+      service: app
