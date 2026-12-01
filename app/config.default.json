@@ -1,0 +1,28 @@
+{
+  "token": "YOUR_TOKEN_HERE",
+
+  "stateFile": null,
+
+  "translationsDir": null,
+  "defaultLanguage": null,
+
+  "commandsDir": null,
+
+  "global": {
+    "enabled": true,
+    "prefix": "!"
+  },
+
+  "guildDefault": {
+    "enabled": true
+  },
+
+  "guilds": {},
+
+  "services": {
+    "clock": {
+      "enabled": true,
+      "tickDelay": 60000
+    }
+  }
+}

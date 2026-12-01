@@ -1,7 +1,7 @@
 # -- Generic rules:
 
 # Environment files
-.env*.local
+.env*.local*
 
 # Temporary files
 ._*
@@ -24,26 +24,25 @@ Thumbs.db
 .idea/
 
 # Other
-*.suo
-*.ntvs*
 *.njsproj
+*.ntvs*
 *.sln
+*.suo
 *.sw?
 
 # -- Application rules:
 
 # Node.js
-node_modules/
 dist/
-
-# Application environment files
-*/**/.env*
+.pnpm-store/
+node_modules/
+tsconfig*.tsbuildinfo
 
 # Application configuration files
 config.json
 
-# -- Specific to gitignore:
+# -- Service rules:
 
-# Build configuration files (allow)
-!Dockerfile
-!Makefile
+# All services
+/*/data/
+/*/**/.env*

@@ -32,3 +32,24 @@ bot.start()
 
 You'll need to create the `config.json`.
 See the [`config.default.json`](config.default.json) file as an example.
+
+
+## Development
+
+Use this command to run the bot locally for development:
+
+```sh
+docker compose watch
+# or: docker compose up -d
+```
+
+Using `watch`, you'll benefit from file changes watching for sync & rebuild.
+
+Use [DockerC](https://github.com/matiboux/dockerc) for shortened commands: `dockerc - @w`.
+
+
+## License
+
+Copyright (c) 2020-2026 [Matiboux](https://github.com/matiboux) ([matiboux.me](https://matiboux.me))
+
+Licensed under the [MIT License](https://opensource.org/license/MIT). You can see a copy in the [LICENSE](LICENSE) file.
