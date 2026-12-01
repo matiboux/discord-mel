@@ -7,11 +7,11 @@ import ListenerTypes from './ListenerTypes.js'
 
 class ChannelMessageListener extends AbstractListener
 {
-    public readonly handler: ChannelMessageHandler
+	public readonly handler: ChannelMessageHandler
 
-    public readonly channel: Discord.TextBasedChannel
+	public readonly channel: Discord.TextBasedChannel
 
-    public readonly collector: Discord.MessageCollector
+	public readonly collector: Discord.MessageCollector
 
 	public constructor(id: string, bot: Mel, handler: ChannelMessageHandler, channel: Discord.TextBasedChannel)
 	{

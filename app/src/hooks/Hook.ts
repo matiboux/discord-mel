@@ -21,18 +21,18 @@ class Hook
 		this.translator = this.bot?.translator || new Translator()
 	}
 
-    public add(callback: Function, priority = 10): Hook
+	public add(callback: Function, priority = 10): Hook
 	{
 		if (!Array.isArray(this.callbacks[priority]))
 		{
 			this.callbacks[priority] = []
 		}
 
-        this.callbacks[priority].push(callback)
+		this.callbacks[priority].push(callback)
 		return this
-    }
+	}
 
-    public remove(callback: Function, priority = 10): void
+	public remove(callback: Function, priority = 10): void
 	{
 		if (!Array.isArray(this.callbacks[priority]))
 		{
@@ -40,7 +40,7 @@ class Hook
 		}
 
 		this.callbacks[priority] = this.callbacks[priority].filter(cb => cb !== callback)
-    }
+	}
 
 	public execute(...args: any[]): void
 	{
@@ -56,12 +56,12 @@ class Hook
 					'%name%': this.name,
 				}), 'Hook')
 		}
-    }
+	}
 
 	public get callback(): (...args: any[]) => void
 	{
 		return this.execute.bind(this)
-    }
+	}
 }
 
 export default Hook

@@ -7,11 +7,11 @@ import ListenerTypes from './ListenerTypes.js'
 
 class MessageReactionListener extends AbstractListener
 {
-    public readonly handler: MessageReactionHandler
+	public readonly handler: MessageReactionHandler
 
-    public readonly message: Discord.Message
+	public readonly message: Discord.Message
 
-    public readonly collector: Discord.ReactionCollector
+	public readonly collector: Discord.ReactionCollector
 
 	public constructor(listenerId: string, bot: Mel, handler: MessageReactionHandler, message: Discord.Message)
 	{

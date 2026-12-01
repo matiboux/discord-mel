@@ -7,12 +7,12 @@ import ListenerTypes from './ListenerTypes.js'
 
 class ChannelComponentListener extends AbstractListener
 {
-    public readonly handler: ChannelComponentHandler
+	public readonly handler: ChannelComponentHandler
 
-    public readonly channel: Discord.TextBasedChannel
+	public readonly channel: Discord.TextBasedChannel
 
-    // public readonly collector: Discord.InteractionCollector<Discord.MessageComponentInteraction>
-    public readonly collector: Discord.InteractionCollector<Exclude<Discord.CollectedInteraction, Discord.ModalSubmitInteraction>>
+	// public readonly collector: Discord.InteractionCollector<Discord.MessageComponentInteraction>
+	public readonly collector: Discord.InteractionCollector<Exclude<Discord.CollectedInteraction, Discord.ModalSubmitInteraction>>
 
 	public constructor(listenerId: string, bot: Mel, handler: ChannelComponentHandler, channel: Discord.TextBasedChannel)
 	{

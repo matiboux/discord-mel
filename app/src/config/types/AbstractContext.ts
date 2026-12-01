@@ -11,7 +11,7 @@ abstract class AbstractContext extends AbstractConfigType implements IContext
 	/**
 	 * Whether or not the bot should ignore commands from other bots.
 	 */
-	 public ignoreBots!: boolean
+	public ignoreBots!: boolean
 
 	/**
 	 * Whether or not the bot should respond to message commands.

@@ -41,74 +41,74 @@ import DBListeners from './state/db/types/DBListeners.js'
 import Translator from './Translator.js'
 
 const config = {
-    AbstractContext,
-    Global,
-    Guild,
-    Guilds,
+	AbstractContext,
+	Global,
+	Guild,
+	Guilds,
 }
 
 export
 {
-    // Bot
-    Discord,
-    DiscordAPITypes,
-    Mel,
+	// Bot
+	Discord,
+	DiscordAPITypes,
+	Mel,
 
-    // Commands
-    AbstractCommand,
-    CommandsCollection,
+	// Commands
+	AbstractCommand,
+	CommandsCollection,
 
-    // Config
-    AbstractConfig,
-    AbstractConfigType,
-    config,
+	// Config
+	AbstractConfig,
+	AbstractConfigType,
+	config,
 
-    // Serialization
-    ISerialize,
-    IUnserialize,
-    serialize,
-    unserialize,
+	// Serialization
+	ISerialize,
+	IUnserialize,
+	serialize,
+	unserialize,
 
-    // State
-    AbstractState,
-    IBaseDB,
-    AbstractDB,
+	// State
+	AbstractState,
+	IBaseDB,
+	AbstractDB,
 
-    // State types
-    AbstractDBMapType,
-    AbstractDBType,
-    DBListener,
-    DBListeners,
+	// State types
+	AbstractDBMapType,
+	AbstractDBType,
+	DBListener,
+	DBListeners,
 
-    // Hooks
-    Hook,
-    HooksManager,
+	// Hooks
+	Hook,
+	HooksManager,
 
-    // Listeners
-    AbstractListener,
-    ListenerTypes,
-    ChannelComponentListener,
-    ChannelMessageListener,
-    MessageComponentListener,
-    MessageListener,
-    MessageReactionListener,
+	// Listeners
+	AbstractListener,
+	ListenerTypes,
+	ChannelComponentListener,
+	ChannelMessageListener,
+	MessageComponentListener,
+	MessageListener,
+	MessageReactionListener,
 
-    // Listener Handlers
-    AbstractHandler,
-    ChannelComponentHandler,
-    ChannelMessageHandler,
-    MessageComponentHandler,
-    MessageHandler,
-    MessageReactionHandler,
+	// Listener Handlers
+	AbstractHandler,
+	ChannelComponentHandler,
+	ChannelMessageHandler,
+	MessageComponentHandler,
+	MessageHandler,
+	MessageReactionHandler,
 
-    // Listener Registers
-    AbstractListenerRegister,
-    ChannelComponentListenerRegister,
-    ChannelMessageListenerRegister,
-    MessageComponentListenerRegister,
-    MessageListenerRegister,
-    MessageReactionListenerRegister,
+	// Listener Registers
+	AbstractListenerRegister,
+	ChannelComponentListenerRegister,
+	ChannelMessageListenerRegister,
+	MessageComponentListenerRegister,
+	MessageListenerRegister,
+	MessageReactionListenerRegister,
 
-    // Translator
-    Translator,
+	// Translator
+	Translator,
 }

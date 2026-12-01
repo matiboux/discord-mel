@@ -8,9 +8,9 @@ import ListenerTargetTypes from './register/ListenerTargetTypes.js'
 
 class MessageListener extends AbstractListener
 {
-    public readonly handler: MessageHandler
+	public readonly handler: MessageHandler
 
-    // public readonly user: Discord.Channel | Discord.User
+	// public readonly user: Discord.Channel | Discord.User
 
 	public constructor(listenerId: string, bot: Mel, handler: MessageHandler) // , user: Discord.User)
 	{

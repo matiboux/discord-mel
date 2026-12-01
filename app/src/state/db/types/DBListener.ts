@@ -3,37 +3,37 @@ import AbstractDBType from './AbstractDBType.js'
 
 class DBListener extends AbstractDBType
 {
-    public type!: string
+	public type!: string
 
-    public commandId!: string // Command name
+	public commandId!: string // Command name
 
-    public variant?: string
+	public variant?: string
 
-    public timeout?: number
+	public timeout?: number
 
-    public idleTimeout?: number
+	public idleTimeout?: number
 
-    public guildId?: Snowflake
+	public guildId?: Snowflake
 
-    public channelId?: Snowflake
+	public channelId?: Snowflake
 
-    public targetType?: string
+	public targetType?: string
 
-    public targetId?: Snowflake
+	public targetId?: Snowflake
 
-    public data!: { [key: string]: any }
+	public data!: { [key: string]: any }
 
-    public collected!: any[]
+	public collected!: any[]
 
-    public lastCallTime!: number
+	public lastCallTime!: number
 
-    protected initProperties(): void
-    {
-        this.commandId = ''
-        this.collected = []
-        this.data = {}
-        this.lastCallTime = Date.now()
-    }
+	protected initProperties(): void
+	{
+		this.commandId = ''
+		this.collected = []
+		this.data = {}
+		this.lastCallTime = Date.now()
+	}
 }
 
 export default DBListener

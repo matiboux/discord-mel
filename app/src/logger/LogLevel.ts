@@ -9,15 +9,15 @@ enum LogLevel
 
 namespace LogLevel
 {
-    export function toString(mode: LogLevel): string
+	export function toString(mode: LogLevel): string
 	{
-        return LogLevel[mode]
-    }
+		return LogLevel[mode]
+	}
 
-    export function fromString(mode: string): LogLevel
+	export function fromString(mode: string): LogLevel
 	{
-        return LogLevel[mode as any] as any
-    }
+		return LogLevel[mode as any] as any
+	}
 }
 
 export default LogLevel
