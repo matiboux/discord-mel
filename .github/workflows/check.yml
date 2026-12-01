@@ -1,0 +1,154 @@
+name: Check CI
+
+# GitHub variables:
+# - CI_DISABLE_CHECKS (disable all checks)
+# - CI_DISABLE_BUILD
+# - CI_DISABLE_LINT (disable all lint checks)
+# - CI_DISABLE_LINT_NODE
+# - CI_DISABLE_LINT_DOCKER
+# - CI_DISABLE_SECURITY (disable all security checks)
+# - CI_DISABLE_SECURITY_AUDIT
+# - CI_DISABLE_SECURITY_SECRETS
+
+# GitHub secrets: N/A
+
+on:
+
+  # Run on pull requests to primary branches
+  pull_request:
+    branches:
+      - main
+    paths:
+      # CI/CD files
+      - '.github/workflows/check.yml'
+      - '.github/actions/**'
+      - 'docker-compose.yml'
+      - 'scripts/**'
+      - '.env'
+      # Application files
+      - 'app/**'
+
+  # Run on manual triggers
+  workflow_dispatch:
+
+# Set default GITHUB_TOKEN permissions for the workflow
+permissions:
+  contents: read
+
+# Set workflow concurrency rules
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+
+  # Build job
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    if: |
+      vars.CI_DISABLE_CHECKS != 'true' &&
+      vars.CI_DISABLE_BUILD != 'true'
+
+    steps:
+
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Build for production
+        run: |
+          echo '::group::Build details'
+          docker compose \
+            -f ./docker-compose.yml \
+            --env-file .env \
+            build
+          echo '::endgroup::'
+
+  # Lint Node job
+  lint-node:
+    name: Lint Node
+    runs-on: ubuntu-slim
+    timeout-minutes: 10
+
+    if: |
+      vars.CI_DISABLE_CHECKS != 'true' &&
+      vars.CI_DISABLE_LINT != 'true' &&
+      vars.CI_DISABLE_LINT_NODE != 'true'
+
+    steps:
+
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Node
+        uses: ./.github/actions/setup-node
+
+      - name: Lint Node projects
+        run: sh scripts/check_node_lint.sh
+
+  # Lint Docker job
+  lint-docker:
+    name: Lint Docker
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    if: |
+      vars.CI_DISABLE_CHECKS != 'true' &&
+      vars.CI_DISABLE_LINT != 'true' &&
+      vars.CI_DISABLE_LINT_DOCKER != 'true'
+
+    steps:
+
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Lint Dockerfiles
+        run: sh scripts/check_docker_lint.sh
+
+  # Audit job
+  audit:
+    name: Audit
+    runs-on: ubuntu-slim
+    timeout-minutes: 10
+
+    if: |
+      vars.CI_DISABLE_CHECKS != 'true' &&
+      vars.CI_DISABLE_SECURITY != 'true' &&
+      vars.CI_DISABLE_SECURITY_AUDIT != 'true'
+
+    steps:
+
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Node
+        uses: ./.github/actions/setup-node
+        with:
+          install: false
+
+      - name: Audit Node dependencies
+        run: sh scripts/check_node_audit.sh
+
+  # Secrets scan job
+  secrets:
+    name: Secrets Scan
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    if: |
+      vars.CI_DISABLE_CHECKS != 'true' &&
+      vars.CI_DISABLE_SECURITY != 'true' &&
+      vars.CI_DISABLE_SECURITY_SECRETS != 'true'
+
+    steps:
+
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          # Full history is needed to scan past commits
+          fetch-depth: 0
+
+      - name: Scan git history for secrets
+        run: sh scripts/check_secrets_scan.sh
