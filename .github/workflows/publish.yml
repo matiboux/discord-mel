@@ -36,6 +36,10 @@ jobs:
           node-version: 24
           registry-url: 'https://registry.npmjs.org'
 
+      - name: Build the project
+        run: pnpm run build
+        working-directory: app
+
       - name: Publish the project
         run: pnpm publish --no-git-checks
         working-directory: app
