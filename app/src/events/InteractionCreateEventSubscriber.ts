@@ -1,4 +1,4 @@
-import Discord from 'discord.js'
+import * as Discord from 'discord.js'
 
 import SubscribedEventsType from './SubscribedEventsType.js'
 import AbstractEventSubscriber from './AbstractEventSubscriber.js'

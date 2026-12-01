@@ -1,4 +1,4 @@
-import Discord from 'discord.js'
+import * as Discord from 'discord.js'
 import Mel from '../Mel.js'
 
 import AbstractListener from './AbstractListener.js'
@@ -37,6 +37,11 @@ class ChannelMessageListener extends AbstractListener
 		if (dbListener.idleTimeout !== undefined && dbListener.idleTimeout >= 0)
 		{
 			options.idle = dbListener.idleTimeout
+		}
+
+		if (!('createMessageCollector' in channel))
+		{
+			throw new Error('Channel does not support message collectors')
 		}
 
 		this.collector = channel.createMessageCollector({ filter, ...options })
@@ -135,7 +140,7 @@ class ChannelMessageListener extends AbstractListener
 		}
 	}
 
-	protected async onEnd(collected: Discord.Collection<string, Discord.Message>, reason: string): Promise<void>
+	protected async onEnd(collected: Discord.ReadonlyCollection<string, Discord.Message>, reason: string): Promise<void>
 	{
 		this.bot.logger.debug(`Message collection ended (reason: ${reason}) (id: ${this.id})`, 'ChannelMessageListener')
 

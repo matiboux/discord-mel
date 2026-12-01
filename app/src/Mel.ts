@@ -2,7 +2,7 @@ import fs from 'fs'
 import path from 'path'
 import { pathToFileURL } from 'url'
 
-import Discord from 'discord.js'
+import * as Discord from 'discord.js'
 import { REST } from '@discordjs/rest'
 
 import __abspath from './__abspath.js'

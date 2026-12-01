@@ -1,4 +1,4 @@
-import Discord from 'discord.js'
+import * as Discord from 'discord.js'
 
 import MessageListener from '../MessageListener.js'
 import AbstractHandlerEvents from './AbstractHandlerEvents.js'
