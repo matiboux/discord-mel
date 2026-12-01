@@ -1,13 +1,25 @@
 # Services definition override for development
 
+x-common:
+
+  app-environment: &app-environment
+    # Deployment
+    APP_ENV: ${APP_ENV:-dev}
+
 services:
 
   app:
+    # Extend
+    extends:
+      file: ./docker-compose.yml
+      service: app
     # Build override
     image: ${IMAGES_PREFIX:-app}-dev:${IMAGES_TAG:-latest}
     build:
       target: app_dev
     # Deploy override
+    environment:
+      <<: [ *app-environment ]
     develop:
       watch:
         # Docker image
@@ -17,10 +29,11 @@ services:
         - action: rebuild
           path: ./app/package.json
         - action: rebuild
-          path: ./app/package-lock.json
+          path: ./app/pnpm-lock.yaml
         # Application source code
         - action: sync+restart
           path: ./app
           target: /app
           ignore:
             - node_modules/
+            - dist/
