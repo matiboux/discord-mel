@@ -1,28 +1,28 @@
 {
-	"token": "YOUR_TOKEN_HERE",
+  "token": "YOUR_TOKEN_HERE",
 
-	"stateFile": null,
+  "stateFile": null,
 
-	"translationsDir": null,
-	"defaultLanguage": null,
+  "translationsDir": null,
+  "defaultLanguage": null,
 
-	"commandsDir": null,
+  "commandsDir": null,
 
-	"global": {
-		"enabled": true,
-		"prefix": "!"
-	},
+  "global": {
+    "enabled": true,
+    "prefix": "!"
+  },
 
-	"guildDefault": {
-		"enabled": true
-	},
+  "guildDefault": {
+    "enabled": true
+  },
 
-	"guilds": {},
+  "guilds": {},
 
-	"services": {
-		"clock": {
-			"enabled": true,
-			"tickDelay": 60000
-		}
-	}
+  "services": {
+    "clock": {
+      "enabled": true,
+      "tickDelay": 60000
+    }
+  }
 }
