@@ -17,7 +17,7 @@
     "patch": "pnpm version patch -m \"Bump version to %s\"",
     "minor": "pnpm version minor -m \"Bump version to %s\"",
     "major": "pnpm version major -m \"Bump version to %s\"",
-    "lint": "eslint src"
+    "lint": "biome lint"
   },
   "repository": "https://github.com/matiboux/discord-mel",
   "author": "Matiboux",
@@ -32,6 +32,7 @@
     "js-yaml": "^5.5.0"
   },
   "devDependencies": {
+    "@biomejs/biome": "2.6.9",
     "@eslint/js": "^10.0.1",
     "@types/js-yaml": "^4.0.5",
     "@types/node": "^26.6.11",
