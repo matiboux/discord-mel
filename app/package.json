@@ -17,7 +17,7 @@
     "patch": "pnpm version patch -m \"Bump version to %s\"",
     "minor": "pnpm version minor -m \"Bump version to %s\"",
     "major": "pnpm version major -m \"Bump version to %s\"",
-    "lint": "eslint src --ext .ts"
+    "lint": "eslint src"
   },
   "repository": "https://github.com/matiboux/discord-mel",
   "author": "Matiboux",
@@ -26,18 +26,20 @@
   "dependencies": {
     "@discordjs/builders": "^1.15.0",
     "@discordjs/rest": "^2.6.3",
-    "chalk": "^5.0.1",
+    "chalk": "^6.0.1",
     "discord-api-types": "^0.38.62",
     "discord.js": "^14.28.1",
-    "js-yaml": "^4.1.0"
+    "js-yaml": "^5.5.0"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@types/js-yaml": "^4.0.5",
-    "@types/node": "^24.19.4",
-    "@typescript-eslint/eslint-plugin": "^5.62.0",
-    "@typescript-eslint/parser": "^5.62.0",
-    "eslint": "^8.18.0",
-    "typescript": "^5.9.3"
+    "@types/node": "^26.6.11",
+    "@typescript-eslint/eslint-plugin": "^8.74.0",
+    "@typescript-eslint/parser": "^8.74.0",
+    "eslint": "^10.16.0",
+    "globals": "^17.14.0",
+    "typescript": "^6.0.3"
   },
   "packageManager": "pnpm@12.4.1"
 }
