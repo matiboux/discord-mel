@@ -41,7 +41,7 @@ class Logger implements ILogger
 
 		Object.entries(LogLevel)
 			.filter(entry => isNaN(Number(entry)) && typeof entry[1] === 'number')
-			.forEach(entry => this.levelStrLength = Math.max(this.levelStrLength, entry[0].length))
+			.forEach(entry => { this.levelStrLength = Math.max(this.levelStrLength, entry[0].length) })
 
 
 		if (printConsole !== undefined)
