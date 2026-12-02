@@ -47,8 +47,12 @@ class Hook
 		if (this.callbacks.length > 0)
 		{
 			this.callbacks.forEach(callbacks =>
+			{
 				callbacks.forEach(callback =>
-					callback.apply(null, args)))
+				{
+					callback.apply(null, args)
+				})
+			})
 		}
 		else
 		{

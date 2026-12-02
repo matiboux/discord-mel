@@ -9,6 +9,7 @@ enum LogLevel
 
 namespace LogLevel
 {
+	// biome-ignore lint/suspicious/noShadowRestrictedNames: public API, renaming would be a breaking change
 	export function toString(mode: LogLevel): string
 	{
 		return LogLevel[mode]

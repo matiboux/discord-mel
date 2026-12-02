@@ -33,7 +33,7 @@ class ReadyEventSubscriber extends AbstractEventSubscriber
 						this.mel.commands.forEach(command =>
 							{
 								command.applicationCommands
-									.forEach(slashCommand => slashCommands.push(slashCommand.toJSON()))
+									.forEach(slashCommand => { slashCommands.push(slashCommand.toJSON()) })
 							})
 
 						if (this.mel.rest)
