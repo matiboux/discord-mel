@@ -63,10 +63,30 @@ class Mel
 
 	public readonly listeners: ListenersManager
 
+	/** Intents added at login only if available, see {@link IOptions.optionalIntents} */
+	public readonly optionalIntents: Discord.IntentsBitField
+
+	/** Application flags required to use each privileged intent */
+	public static readonly privilegedIntentFlags: [Discord.GatewayIntentBits, number][] = [
+		[
+			Discord.GatewayIntentBits.GuildPresences,
+			Discord.ApplicationFlags.GatewayPresence | Discord.ApplicationFlags.GatewayPresenceLimited,
+		],
+		[
+			Discord.GatewayIntentBits.GuildMembers,
+			Discord.ApplicationFlags.GatewayGuildMembers | Discord.ApplicationFlags.GatewayGuildMembersLimited,
+		],
+		[
+			Discord.GatewayIntentBits.MessageContent,
+			Discord.ApplicationFlags.GatewayMessageContent | Discord.ApplicationFlags.GatewayMessageContentLimited,
+		],
+	]
+
 	public constructor(userOptions: IOptions, discordJsOptions?: Discord.ClientOptions)
 	{
 		// Client options are passed as is to discord.js, keep them out of the Mel options
-		const { intents, ...melOptions } = userOptions
+		const { intents, optionalIntents, ...melOptions } = userOptions
+		this.optionalIntents = new Discord.IntentsBitField(optionalIntents ?? 0)
 		const clientOptions: Discord.ClientOptions = {
 			...discordJsOptions,
 			intents: intents ?? discordJsOptions?.intents ?? [],
@@ -267,7 +287,9 @@ class Mel
 		}
 
 		this.rest = new REST({ version: '10' }).setToken(token)
-		return this.client.login(token)
+		const loginToken = token
+		return this.resolveOptionalIntents()
+			.then(() => this.client.login(loginToken))
 			.catch(error =>
 				{
 					this.logger.error(this.translator.translate('login.fail', {
@@ -275,6 +297,45 @@ class Mel
 						}))
 					return Promise.reject(error)
 				})
+	}
+
+	/**
+	 * Add the optional intents available to the application to the client intents
+	 */
+	protected async resolveOptionalIntents(): Promise<void>
+	{
+		if (this.optionalIntents.bitfield === 0 || !this.rest)
+		{
+			return
+		}
+
+		// Fetch the application flags to know which privileged intents are enabled
+		const applicationFlags = await this.rest.get(Discord.Routes.currentApplication())
+			.then(application => (application as Discord.APIApplication).flags ?? 0)
+			.catch(error =>
+				{
+					this.logger.warn(this.translator.translate('intents.optional.fetch_fail'), 'Mel', error)
+					return 0
+				})
+
+		const grantedIntents = new Discord.IntentsBitField(this.client.options.intents)
+		for (const intent of this.optionalIntents.toArray())
+		{
+			const bit = Discord.GatewayIntentBits[intent]
+			const privileged = Mel.privilegedIntentFlags.find(([privilegedBit]) => privilegedBit === bit)
+			if (privileged && (applicationFlags & privileged[1]) === 0)
+			{
+				this.logger.warn(this.translator.translate('intents.optional.unavailable', {
+						'%intent%': intent,
+					}), 'Mel')
+				continue
+			}
+
+			grantedIntents.add(bit)
+		}
+
+		// discord.js reads the intents from the client options when connecting
+		this.client.options.intents = grantedIntents.freeze()
 	}
 
 	/**

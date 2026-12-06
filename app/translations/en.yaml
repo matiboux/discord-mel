@@ -3,6 +3,11 @@ login:
   fail: 'Failed to start the bot: %reason%'
   no_token: 'Failed to start the bot: no token was provided.'
 
+intents:
+  optional:
+    unavailable: 'Optional intent %intent% is not enabled for this application and was not requested.'
+    fetch_fail: 'Failed to fetch the application flags, privileged optional intents were not requested.'
+
 events:
   discordjs:
     attached: Attached %count% Discord.js events to hooks.

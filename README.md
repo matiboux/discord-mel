@@ -31,6 +31,11 @@ bot.start()
 
 Other discord.js client options can be passed as the second argument of the constructor.
 
+Intents listed in `optionalIntents` are requested only if they are available to the application:
+privileged intents (such as `MessageContent`) that are not enabled in the Discord developer portal
+are dropped with a warning instead of making the login fail.
+Check `bot.client.options.intents` once started to know which ones were granted.
+
 You'll need to create the `config.json`.
 See the [`config.default.json`](config.default.json) file as an example.
 
