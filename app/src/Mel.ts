@@ -63,9 +63,21 @@ class Mel
 
 	public readonly listeners: ListenersManager
 
-	public constructor(userOptions: IOptions, discordJsOptions: Discord.ClientOptions)
+	public constructor(userOptions: IOptions, discordJsOptions?: Discord.ClientOptions)
 	{
-		const options = new Options(Mel.defaultOptions, userOptions)
+		// Client options are passed as is to discord.js, keep them out of the Mel options
+		const { intents, ...melOptions } = userOptions
+		const clientOptions: Discord.ClientOptions = {
+			...discordJsOptions,
+			intents: intents ?? discordJsOptions?.intents ?? [],
+		}
+
+		const options = new Options(Mel.defaultOptions, melOptions)
+		if (options.appPath)
+		{
+			options.absPath = options.appPath
+		}
+		delete options.appPath
 
 		this.startTimestamp = Date.now()
 
@@ -124,7 +136,7 @@ class Mel
 		this.state = new Mel.Services.State(this.config.statePath)
 
 		// Initialize client
-		this.client = new Discord.Client(discordJsOptions)
+		this.client = new Discord.Client(clientOptions)
 
 		// Initialize commands manager
 		this.commands = new CommandsCollection(this)
