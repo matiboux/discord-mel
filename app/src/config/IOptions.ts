@@ -22,9 +22,11 @@ interface IOptions
 	 */
 	optionalIntents?: BitFieldResolvable<GatewayIntentsString, number>
 
-	config?: IConfig
+	/** Configuration, overriding the values of the config file */
+	config?: Partial<IConfig>
 	configPath?: string
-	configFile?: string
+	/** Config file, relative to absPath. null to use no config file (e.g. in tests) */
+	configFile?: string | null
 
 	logger?: Logger
 	logPath?: string
