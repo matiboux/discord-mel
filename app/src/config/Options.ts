@@ -13,9 +13,9 @@ class Options implements IOptions
 
 	public token?: string
 
-	public config?: IConfig
+	public config?: Partial<IConfig>
 	public configPath?: string
-	public configFile?: string
+	public configFile?: string | null
 
 	public logger?: Logger
 	public logPath?: string
