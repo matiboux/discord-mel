@@ -191,7 +191,6 @@ class Mel
 			'messageUpdate',
 			'presenceUpdate',
 			'rateLimit',
-			'ready',
 			'roleCreate',
 			'roleDelete',
 			'roleUpdate',
@@ -222,6 +221,11 @@ class Mel
 				this.client.on(eventName, this.hooks.get(eventName).callback)
 				++discordRegisteredEvents
 			})
+
+		// discord.js renamed 'ready' to 'clientReady' (the old name is deprecated and removed in v15),
+		// keep firing the 'ready' hook that subscribers and services rely on
+		this.client.on(Discord.Events.ClientReady, this.hooks.get('ready').callback)
+		++discordRegisteredEvents
 
 		this.logger.info(this.translator.translate('events.discordjs.attached', {
 				'%count%': discordRegisteredEvents,
