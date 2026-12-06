@@ -23,6 +23,9 @@ interface IConfig
 
 	commandsDir?: string
 
+	/** Where application commands are registered: in each guild (default), or globally */
+	commandsScope?: 'guild' | 'global'
+
 	global: Global
 	guildDefault: Guild
 	guilds: Guilds

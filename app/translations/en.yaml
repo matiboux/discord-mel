@@ -47,6 +47,9 @@ commands:
   guild:
     registered: Registered %count% guild commands.
     fail: Failed to register %count% guild commands.
+  global:
+    registered: Registered %count% global commands.
+    fail: Failed to register %count% global commands.
   run:
     not_found: 'Tried to execute an unknown command: %name%'
     not_enabled: 'Tried to execute a disabled command: %name%'
