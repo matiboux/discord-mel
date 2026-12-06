@@ -179,80 +179,15 @@ class Mel
 		this.loadEventSubscriber(MessageCreateEventSubscriber)
 		this.loadEventSubscriber(ErrorEventSubscriber)
 
-		// Attach Discord client events to hooks
+		// Attach Discord client events to hooks, except 'raw' which fires for every gateway packet
 		let discordRegisteredEvents = 0
-		Array.of(
-			'apiRequest',
-			'apiResponse',
-			'applicationCommandCreate',
-			'applicationCommandDelete',
-			'applicationCommandUpdate',
-			'channelCreate',
-			'channelDelete',
-			'channelPinsUpdate',
-			'channelUpdate',
-			'debug',
-			'emojiCreate',
-			'emojiDelete',
-			'emojiUpdate',
-			'error',
-			'guildBanAdd',
-			'guildBanRemove',
-			'guildCreate',
-			'guildDelete',
-			'guildIntegrationsUpdate',
-			'guildMemberAdd',
-			'guildMemberAvailable',
-			'guildMemberRemove',
-			'guildMembersChunk',
-			'guildMemberUpdate',
-			'guildUnavailable',
-			'guildUpdate',
-			'interactionCreate',
-			'invalidated',
-			'invalidRequestWarning',
-			'inviteCreate',
-			'inviteDelete',
-			'messageCreate',
-			'messageDelete',
-			'messageDeleteBulk',
-			'messageReactionAdd',
-			'messageReactionRemove',
-			'messageReactionRemoveAll',
-			'messageReactionRemoveEmoji',
-			'messageUpdate',
-			'presenceUpdate',
-			'rateLimit',
-			'roleCreate',
-			'roleDelete',
-			'roleUpdate',
-			'shardDisconnect',
-			'shardError',
-			'shardReady',
-			'shardReconnecting',
-			'shardResume',
-			'stageInstanceCreate',
-			'stageInstanceDelete',
-			'stageInstanceUpdate',
-			'stickerCreate',
-			'stickerDelete',
-			'stickerUpdate',
-			'threadCreate',
-			'threadDelete',
-			'threadListSync',
-			'threadMembersUpdate',
-			'threadMemberUpdate',
-			'threadUpdate',
-			'typingStart',
-			'userUpdate',
-			'voiceStateUpdate',
-			'warn',
-			'webhookUpdate',
-		).forEach(eventName =>
-			{
-				this.client.on(eventName, this.hooks.get(eventName).callback)
-				++discordRegisteredEvents
-			})
+		Object.values(Discord.Events)
+			.filter(eventName => eventName !== Discord.Events.Raw)
+			.forEach(eventName =>
+				{
+					this.client.on(eventName, this.hooks.get(eventName).callback)
+					++discordRegisteredEvents
+				})
 
 		// discord.js renamed 'ready' to 'clientReady' (the old name is deprecated and removed in v15),
 		// keep firing the 'ready' hook that subscribers and services rely on
