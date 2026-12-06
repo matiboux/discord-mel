@@ -34,6 +34,9 @@ scopes:
 commands:
   dir:
     not_found: 'Failed to load commands. No such directory: %dir%'
+  load: 'Loaded command %name% from %file%.'
+  loadignore: 'Ignored %name%: no enabled command class is exported by default.'
+  load_fail: 'Failed to load the command file %file%.'
   loaded: Loaded %count% commands.
   guild:
     registered: Registered %count% guild commands.

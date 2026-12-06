@@ -57,6 +57,9 @@ class Mel
 
 	public readonly commands: CommandsCollection
 
+	/** Resolves once the commands of the commands directory are loaded */
+	public readonly commandsLoaded: Promise<boolean>
+
 	public readonly hooks: HooksManager
 
 	public readonly services: ServicesManager
@@ -170,8 +173,8 @@ class Mel
 		// Initialize services manager
 		this.listeners = new ListenersManager(this)
 
-		// Load commands
-		this.reloadCommands()
+		// Load commands, awaited before logging in
+		this.commandsLoaded = this.reloadCommands()
 
 		// Load Mel event subscribers
 		this.loadEventSubscriber(ReadyEventSubscriber)
@@ -288,7 +291,8 @@ class Mel
 
 		this.rest = new REST({ version: '10' }).setToken(token)
 		const loginToken = token
-		return this.resolveOptionalIntents()
+		return this.commandsLoaded
+			.then(() => this.resolveOptionalIntents())
 			.then(() => this.client.login(loginToken))
 			.catch(error =>
 				{
@@ -344,67 +348,80 @@ class Mel
 	 * @param {string|null} dirpath
 	 * @returns {boolean}
 	 */
-	private reloadCommands(dirpath: string | null = null): boolean
+	private async reloadCommands(dirpath: string | null = null): Promise<boolean>
 	{
 		if (!dirpath && this.config.commandsDir)
 		{
 			dirpath = path.join(this.config.absPath, this.config.commandsDir)
 		}
 
-		if (dirpath)
+		if (!dirpath)
 		{
-			// Clear list of commands
-			this.commands.clear()
+			return false
+		}
 
-			// Load commands
+		// Clear list of commands
+		this.commands.clear()
+
+		let files: string[]
+		try
+		{
+			// JavaScript modules, and TypeScript ones for runtimes that can import them
+			files = fs.readdirSync(dirpath)
+				.filter(file => /\.[cm]?[jt]s$/.test(file) && !/\.d\.[cm]?ts$/.test(file))
+				.sort()
+		}
+		catch (error: any)
+		{
+			if (error.code === 'ENOENT')
+			{
+				this.logger.warn(this.translator.translate('commands.dir.not_found', {
+						'%dir%': dirpath
+					}))
+			}
+			else
+			{
+				this.logger.error(error)
+			}
+			return false
+		}
+
+		// Load commands one after the other, so that the order is stable
+		for (const file of files)
+		{
 			try
 			{
-				const constDirpath = dirpath
-				fs.readdirSync(constDirpath)
-					.filter(file => file.endsWith('.js'))
-					.forEach(async file =>
-						{
-							const { default: commandClass }: { default: typeof AbstractCommand | undefined } = await import(pathToFileURL(path.join(constDirpath, file)).href)
+				const { default: commandClass }: { default: typeof AbstractCommand | undefined } = await import(pathToFileURL(path.join(dirpath, file)).href)
 
-							if (commandClass && commandClass.enabled)
-							{
-								this.logger.debug(this.translator.translate('commands.load', {
-										'%file%': file,
-										'%name%': commandClass.name,
-									}), 'Mel')
-
-								this.commands.add(commandClass)
-							}
-							else
-							{
-								this.logger.debug(this.translator.translate('commands.loadignore', {
-										'%name%': file,
-									}), 'Mel')
-							}
-						})
-
-				this.logger.info(this.translator.translate('commands.loaded', {
-						'%count%': this.commands.size
-					}))
-
-				return true
-			}
-			catch (error: any)
-			{
-				if (error.code === 'ENOENT')
+				if (commandClass && commandClass.enabled)
 				{
-					this.logger.warn(this.translator.translate('commands.dir.not_found', {
-							'%dir%': dirpath
-						}))
+					this.logger.debug(this.translator.translate('commands.load', {
+							'%file%': file,
+							'%name%': commandClass.name,
+						}), 'Mel')
+
+					this.commands.add(commandClass)
 				}
 				else
 				{
-					this.logger.error(error)
+					this.logger.debug(this.translator.translate('commands.loadignore', {
+							'%name%': file,
+						}), 'Mel')
 				}
+			}
+			catch (error: any)
+			{
+				this.logger.error(this.translator.translate('commands.load_fail', {
+						'%file%': file,
+					}), 'Mel', error)
 			}
 		}
 
-		return false
+		this.logger.info(this.translator.translate('commands.loaded', {
+				'%count%': this.commands.size
+			}))
+
+		return true
 	}
 
 	public loadEventSubscriber(eventSubscriberClass: EventSubscriber)
