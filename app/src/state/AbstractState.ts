@@ -79,6 +79,7 @@ abstract class AbstractState<DB extends IBaseDB>
 		const data = JSON.stringify(serialize(this._db), null, '\t')
 
 		// Save changes
+		fs.mkdirSync(path.dirname(this.stateFile), { recursive: true })
 		fs.writeFileSync(this.stateFile, data)
 		this.accessed = false
 	}
