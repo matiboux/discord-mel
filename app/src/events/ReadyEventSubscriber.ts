@@ -1,3 +1,4 @@
+import type * as Discord from 'discord.js'
 import { RESTPostAPIApplicationCommandsJSONBody, Routes } from 'discord-api-types/v9'
 
 import SubscribedEventsType from './SubscribedEventsType.js'
@@ -14,6 +15,12 @@ class ReadyEventSubscriber extends AbstractEventSubscriber
 					priority: 10,
 				},
 			],
+			'guildCreate': [
+				{
+					methodName: 'onGuildCreate',
+					priority: 10,
+				},
+			],
 		};
 	}
 
@@ -23,48 +30,52 @@ class ReadyEventSubscriber extends AbstractEventSubscriber
 				'%user%': this.mel.client.user?.tag
 			}))
 
-		if (this.mel.rest)
+		// Register slash commands in guilds
+		this.mel.client.guilds.fetch()
+			.then(guilds => guilds.forEach(guild => { this.registerGuildCommands(guild.id) }))
+			.catch(error => this.mel.logger.warn(error))
+	}
+
+	public onGuildCreate(guild: Discord.Guild)
+	{
+		// Register slash commands in guilds joined after the bot is ready
+		this.registerGuildCommands(guild.id)
+	}
+
+	protected registerGuildCommands(guildId: string)
+	{
+		const clientId = this.mel.client.user?.id
+		if (!this.mel.rest || !clientId)
 		{
-			// Register slash commands in guilds
-			this.mel.client.guilds.fetch()
-				.then(guilds => guilds.forEach(guild =>
-					{
-						const slashCommands: RESTPostAPIApplicationCommandsJSONBody[] = []
-						this.mel.commands.forEach(command =>
-							{
-								command.applicationCommands
-									.forEach(slashCommand => { slashCommands.push(slashCommand.toJSON()) })
-							})
-
-						if (this.mel.rest)
-						{
-							const clientId = this.mel.client.user?.id
-							if (clientId)
-							{
-								this.mel.rest.put(Routes.applicationGuildCommands(clientId, guild.id),
-											  { body: slashCommands })
-									.then(() =>
-										{
-											this.mel.logger.info(this.mel.translator.translate('commands.guild.registered', {
-													'%count%': slashCommands.length
-												}))
-										})
-									.catch(error =>
-										{
-											this.mel.logger.error(this.mel.translator.translate('commands.guild.fail', {
-													'%count%': slashCommands.length
-												}))
-
-											if (error.code === 50001)
-												this.mel.logger.error(this.mel.translator.translate('scopes.missing.applications.commands'))
-											else
-												this.mel.logger.error(error)
-										})
-							}
-						}
-					}))
-				.catch(this.mel.logger.warn)
+			return
 		}
+
+		const slashCommands: RESTPostAPIApplicationCommandsJSONBody[] = []
+		this.mel.commands.forEach(command =>
+			{
+				command.applicationCommands
+					.forEach(slashCommand => { slashCommands.push(slashCommand.toJSON()) })
+			})
+
+		this.mel.rest.put(Routes.applicationGuildCommands(clientId, guildId),
+		                  { body: slashCommands })
+			.then(() =>
+				{
+					this.mel.logger.info(this.mel.translator.translate('commands.guild.registered', {
+							'%count%': slashCommands.length
+						}))
+				})
+			.catch(error =>
+				{
+					this.mel.logger.error(this.mel.translator.translate('commands.guild.fail', {
+							'%count%': slashCommands.length
+						}))
+
+					if (error.code === 50001)
+						this.mel.logger.error(this.mel.translator.translate('scopes.missing.applications.commands'))
+					else
+						this.mel.logger.error(error)
+				})
 	}
 }
 
