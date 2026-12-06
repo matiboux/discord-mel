@@ -1,6 +1,6 @@
 function serialize(target: any): any
 {
-	if (typeof target === 'object')
+	if (target !== null && typeof target === 'object')
 	{
 		if (typeof target.serialize === 'function')
 		{
