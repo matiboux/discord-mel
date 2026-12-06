@@ -109,6 +109,20 @@ class AbstractCommand
 	}
 
 	/**
+	 * Reply with a message only visible to the user when possible
+	 * (interactions get an ephemeral reply; messages cannot be ephemeral)
+	 * @param {Discord.Message | Discord.CommandInteraction} object
+	 * @param {string} content
+	 */
+	protected replyPrivately(object: Discord.Message | Discord.CommandInteraction, content: string)
+	{
+		if (object instanceof Discord.Message)
+			return object.reply({ content })
+
+		return object.reply({ content, flags: Discord.MessageFlags.Ephemeral })
+	}
+
+	/**
 	 * @param {Discord.Message | Discord.BaseInteraction} object
 	 * @param {boolean} reply
 	 */
@@ -119,7 +133,7 @@ class AbstractCommand
 		{
 			const content = this.bot.translator?.translate('commands.reply.not_allowed')
 			if (content)
-				object.reply({ content, ephemeral: true })
+				this.replyPrivately(object, content)
 		}
 
 		this.bot.logger.warn(this.bot.translator?.translate('commands.run.not_allowed', {
@@ -138,7 +152,7 @@ class AbstractCommand
 		{
 			const content = this.bot.translator?.translate('commands.reply.not_allowed')
 			if (content)
-				object.reply({ content, ephemeral: true })
+				this.replyPrivately(object, content)
 		}
 
 		this.bot.logger.error(this.bot.translator?.translate('commands.run.error', {
