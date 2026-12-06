@@ -15,6 +15,13 @@ interface IOptions
 	/** Gateway intents, shortcut for the intents of the discord.js client options */
 	intents?: BitFieldResolvable<GatewayIntentsString, number>
 
+	/**
+	 * Gateway intents requested only if available to the application.
+	 * Privileged intents not enabled in the Discord developer portal are dropped
+	 * with a warning instead of making the login fail.
+	 */
+	optionalIntents?: BitFieldResolvable<GatewayIntentsString, number>
+
 	config?: IConfig
 	configPath?: string
 	configFile?: string
