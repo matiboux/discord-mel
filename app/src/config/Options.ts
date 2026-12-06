@@ -9,6 +9,7 @@ class Options implements IOptions
 	[x: string]: any
 
 	public absPath: string = __abspath
+	public appPath?: string
 
 	public token?: string
 
@@ -30,7 +31,7 @@ class Options implements IOptions
 	public commandsDir?: string
 	public prefix?: string
 
-	public constructor(...optionsArray: IOptions[])
+	public constructor(...optionsArray: Partial<IOptions>[])
 	{
 		optionsArray.forEach(options =>
 			{

@@ -53,6 +53,7 @@ export
 	Discord,
 	DiscordAPITypes,
 	Mel,
+	Mel as Bot,
 
 	// Commands
 	AbstractCommand,

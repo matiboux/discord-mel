@@ -1,3 +1,5 @@
+import type { BitFieldResolvable, GatewayIntentsString } from 'discord.js'
+
 import Logger from '../logger/Logger.js'
 import IConfig from './IConfig.js'
 
@@ -5,7 +7,13 @@ interface IOptions
 {
 	[x: string]: any
 
-	absPath: string
+	/** Path of the application, other relative paths are resolved from it */
+	absPath?: string
+	/** Alias of absPath */
+	appPath?: string
+
+	/** Gateway intents, shortcut for the intents of the discord.js client options */
+	intents?: BitFieldResolvable<GatewayIntentsString, number>
 
 	config?: IConfig
 	configPath?: string

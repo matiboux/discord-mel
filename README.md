@@ -17,18 +17,19 @@ npm i discord-mel
 
 And then get started with this code:
 ```js
-const { Bot } = require('discord-mel')
+import { Bot, Discord } from 'discord-mel'
 
 const bot = new Bot({
-	absPath: __dirname,
+	appPath: import.meta.dirname,
 	configFile: 'config.json',
-}, {
-	intents: [],
+	intents: [ Discord.GatewayIntentBits.Guilds ],
 })
 
 // Start the bot
 bot.start()
 ```
+
+Other discord.js client options can be passed as the second argument of the constructor.
 
 You'll need to create the `config.json`.
 See the [`config.default.json`](config.default.json) file as an example.
