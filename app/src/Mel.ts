@@ -66,6 +66,11 @@ class Mel
 	/** Intents added at login only if available, see {@link IOptions.optionalIntents} */
 	public readonly optionalIntents: Discord.IntentsBitField
 
+	/** Listeners added to the process, removed when the bot stops */
+	protected processListeners: [event: string, listener: (...args: any[]) => void][] = []
+
+	protected stopping?: Promise<void>
+
 	/** Application flags required to use each privileged intent */
 	public static readonly privilegedIntentFlags: [Discord.GatewayIntentBits, number][] = [
 		[
@@ -98,6 +103,10 @@ class Mel
 			options.absPath = options.appPath
 		}
 		delete options.appPath
+
+		// Process events are handled by the bot, they are not configuration
+		const handleProcessEvents = options.handleProcessEvents === true
+		delete options.handleProcessEvents
 
 		this.startTimestamp = Date.now()
 
@@ -265,6 +274,75 @@ class Mel
 
 		// Load Mel services
 		this.loadService('clock', ClockService, 'ready')
+
+		if (handleProcessEvents)
+		{
+			this.handleProcessEvents()
+		}
+	}
+
+	/**
+	 * Stop the bot: disable services, save the state and disconnect from Discord.
+	 * Calling it again returns the same promise.
+	 */
+	public stop(): Promise<void>
+	{
+		this.stopping ??= (async () =>
+			{
+				for (const [event, listener] of this.processListeners)
+				{
+					process.off(event, listener)
+				}
+				this.processListeners = []
+
+				this.services.disableAll()
+
+				if (this.config.statePath)
+				{
+					await this.state.save().catch(error => this.logger.error(error, 'Mel'))
+				}
+
+				await this.client.destroy()
+				this.logger.info(this.translator.translate('process.stopped'), 'Mel')
+			})()
+
+		return this.stopping
+	}
+
+	/**
+	 * Log unhandled promise rejections, and stop the bot on termination signals
+	 * and on uncaught exceptions (after which the process cannot safely continue)
+	 */
+	protected handleProcessEvents(): void
+	{
+		const listen = (event: string, listener: (...args: any[]) => void) =>
+			{
+				process.on(event, listener)
+				this.processListeners.push([event, listener])
+			}
+
+		listen('unhandledRejection', (reason: unknown) =>
+			{
+				this.logger.error(this.translator.translate('process.unhandled_rejection'), 'Process',
+					reason instanceof Error ? reason : new Error(String(reason)))
+			})
+
+		listen('uncaughtException', (error: Error) =>
+			{
+				this.logger.fatal(this.translator.translate('process.uncaught_exception'), 'Process', error)
+				this.stop().finally(() => process.exit(1))
+			})
+
+		for (const signal of ['SIGINT', 'SIGTERM'])
+		{
+			listen(signal, () =>
+				{
+					this.logger.info(this.translator.translate('process.signal', {
+							'%signal%': signal,
+						}), 'Process')
+					this.stop().finally(() => process.exit(0))
+				})
+		}
 	}
 
 	/**

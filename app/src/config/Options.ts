@@ -31,6 +31,8 @@ class Options implements IOptions
 	public commandsDir?: string
 	public prefix?: string
 
+	public handleProcessEvents?: boolean
+
 	public constructor(...optionsArray: Partial<IOptions>[])
 	{
 		optionsArray.forEach(options =>

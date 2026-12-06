@@ -8,6 +8,12 @@ intents:
     unavailable: 'Optional intent %intent% is not enabled for this application and was not requested.'
     fetch_fail: 'Failed to fetch the application flags, privileged optional intents were not requested.'
 
+process:
+  signal: 'Received %signal%, stopping the bot.'
+  stopped: 'Bot stopped.'
+  unhandled_rejection: 'Unhandled promise rejection.'
+  uncaught_exception: 'Uncaught exception, stopping the bot.'
+
 events:
   discordjs:
     attached: Attached %count% Discord.js events to hooks.

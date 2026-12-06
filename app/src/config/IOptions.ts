@@ -39,6 +39,12 @@ interface IOptions
 
 	commandsDir?: string
 	prefix?: string
+
+	/**
+	 * Handle process events: log unhandled promise rejections, stop the bot
+	 * on SIGINT and SIGTERM, and on uncaught exceptions after logging them
+	 */
+	handleProcessEvents?: boolean
 }
 
 export default IOptions
