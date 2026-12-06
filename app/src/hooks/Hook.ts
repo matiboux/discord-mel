@@ -50,7 +50,20 @@ class Hook
 			{
 				callbacks.forEach(callback =>
 				{
-					callback.apply(null, args)
+					// Isolate callbacks so that one failing does not prevent the others from running,
+					// and so that rejected promises from async callbacks are not left unhandled
+					try
+					{
+						const result = callback.apply(null, args)
+						if (result instanceof Promise)
+						{
+							result.catch(error => this.onCallbackError(error))
+						}
+					}
+					catch (error)
+					{
+						this.onCallbackError(error)
+					}
 				})
 			})
 		}
@@ -60,6 +73,13 @@ class Hook
 					'%name%': this.name,
 				}), 'Hook')
 		}
+	}
+
+	protected onCallbackError(error: unknown): void
+	{
+		this.logger.error(this.translator.translate('hooks.callback_error', {
+				'%name%': this.name,
+			}), 'Hook', error instanceof Error ? error : new Error(String(error)))
 	}
 
 	public get callback(): (...args: any[]) => void

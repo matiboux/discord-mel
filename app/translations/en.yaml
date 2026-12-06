@@ -10,6 +10,7 @@ events:
 
 hooks:
   empty: 'Empty hook triggered: %name%'
+  callback_error: 'A callback of hook %name% failed.'
 
 services:
   loaded: 'Loaded service: %name%'
