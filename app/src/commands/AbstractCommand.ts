@@ -1,11 +1,21 @@
-import { SlashCommandBuilder, ContextMenuCommandBuilder } from '@discordjs/builders'
+import type {
+	ContextMenuCommandBuilder,
+	SlashCommandBuilder,
+	SlashCommandOptionsOnlyBuilder,
+	SlashCommandSubcommandsOnlyBuilder,
+} from '@discordjs/builders'
 import * as Discord from 'discord.js'
 import { PermissionResolvable } from 'discord.js'
 
 import Mel from '../Mel.js'
 import AbstractHandler from '../listeners/handler/AbstractHandler.js'
 
-type ApplicationCommand = SlashCommandBuilder | ContextMenuCommandBuilder
+// Builders returned by addSubcommand() or add*Option() chains are accepted too
+type ApplicationCommand =
+	| SlashCommandBuilder
+	| SlashCommandOptionsOnlyBuilder
+	| SlashCommandSubcommandsOnlyBuilder
+	| ContextMenuCommandBuilder
 
 class AbstractCommand
 {
