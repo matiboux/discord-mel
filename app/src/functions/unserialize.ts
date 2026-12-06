@@ -1,3 +1,17 @@
+function cloneArray(source: any[]): any[]
+{
+	return source.map(item =>
+		{
+			if (Array.isArray(item))
+				return cloneArray(item)
+
+			if (item !== null && typeof item === 'object')
+				return unserialize({}, item)
+
+			return item
+		})
+}
+
 function unserialize(target: any, ...sources: any[]): any
 {
 	if (sources.length <= 0)
@@ -10,18 +24,26 @@ function unserialize(target: any, ...sources: any[]): any
 	{
 		target.unserialize(source)
 	}
-	else if (typeof source === 'object')
+	else if (source !== null && typeof source === 'object')
 	{
 		for (const key in source)
 		{
-			if (typeof source[key] === 'object')
+			const value = source[key]
+
+			if (Array.isArray(value))
 			{
-				target[key] = target[key] !== undefined ? Object(target[key]) : {}
-				unserialize(target[key], source[key])
+				// Arrays replace the target value instead of being merged into an object
+				target[key] = cloneArray(value)
+			}
+			else if (value !== null && typeof value === 'object')
+			{
+				target[key] = target[key] !== undefined && target[key] !== null ? Object(target[key]) : {}
+				unserialize(target[key], value)
 			}
 			else
 			{
-				Object.assign(target, { [key]: source[key] })
+				// Scalars and null are assigned as is
+				Object.assign(target, { [key]: value })
 			}
 		}
 	}
