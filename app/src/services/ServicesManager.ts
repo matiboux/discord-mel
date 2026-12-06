@@ -86,6 +86,19 @@ class ServicesManager
 	{
 		return this.get(service)?.disable()
 	}
+
+	/**
+	 * Disable all enabled services
+	 */
+	public disableAll(): this
+	{
+		this.services.forEach(service =>
+			{
+				if (service.isEnabled())
+					service.disable()
+			})
+		return this
+	}
 }
 
 export default ServicesManager
