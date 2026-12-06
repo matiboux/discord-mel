@@ -1,6 +1,6 @@
 import fs from 'fs'
 import path from 'path'
-import yaml from 'js-yaml'
+import { load as loadYaml } from 'js-yaml'
 
 import Mel from './Mel.js'
 import Logger from './logger/Logger.js'
@@ -47,7 +47,7 @@ class Translator
 					{
 						try
 						{
-							const translationsYaml = yaml.load(fs.readFileSync(`${dirpath}/${file}`, 'utf8'))
+							const translationsYaml = loadYaml(fs.readFileSync(`${dirpath}/${file}`, 'utf8'))
 							const translations: ITranslationEntry = {}
 							const flattenTranslations = (obj: object, keyPrefix: string) =>
 								{
