@@ -126,10 +126,19 @@ class AbstractCommand
 	 */
 	protected replyPrivately(object: Discord.Message | Discord.CommandInteraction, content: string)
 	{
-		if (object instanceof Discord.Message)
-			return object.reply({ content })
+		const sent = (() =>
+			{
+				if (object instanceof Discord.Message)
+					return object.reply({ content })
 
-		return object.reply({ content, flags: Discord.MessageFlags.Ephemeral })
+				// The command may have already replied or deferred before failing
+				if (object.replied || object.deferred)
+					return object.followUp({ content, flags: Discord.MessageFlags.Ephemeral })
+
+				return object.reply({ content, flags: Discord.MessageFlags.Ephemeral })
+			})()
+
+		return sent.catch(error => this.bot.logger.warn(error, this.constructor.name))
 	}
 
 	/**
@@ -160,7 +169,7 @@ class AbstractCommand
 		if (reply && (object instanceof Discord.Message
 		              || object instanceof Discord.CommandInteraction))
 		{
-			const content = this.bot.translator?.translate('commands.reply.not_allowed')
+			const content = this.bot.translator?.translate('commands.reply.error')
 			if (content)
 				this.replyPrivately(object, content)
 		}
