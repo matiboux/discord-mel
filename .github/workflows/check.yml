@@ -29,6 +29,20 @@ on:
       # Application files
       - 'app/**'
 
+  # Run on pushes to primary branches, to check the result of merged pull requests
+  push:
+    branches:
+      - main
+    paths:
+      # CI/CD files
+      - '.github/workflows/check.yml'
+      - '.github/actions/**'
+      - 'docker-compose.yml'
+      - 'scripts/**'
+      - '.env'
+      # Application files
+      - 'app/**'
+
   # Run on manual triggers
   workflow_dispatch:
 
