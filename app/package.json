@@ -13,7 +13,7 @@
     "build": "tsc",
     "start": "node .",
     "start-dev": "tsc && node .",
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "vitest run",
     "patch": "pnpm version patch -m \"Bump version to %s\"",
     "minor": "pnpm version minor -m \"Bump version to %s\"",
     "major": "pnpm version major -m \"Bump version to %s\"",
@@ -34,7 +34,8 @@
   "devDependencies": {
     "@biomejs/biome": "2.6.9",
     "@types/node": "^26.6.11",
-    "typescript": "^7.0.2"
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
   },
   "packageManager": "pnpm@12.4.1"
 }

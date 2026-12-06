@@ -12,5 +12,15 @@
 			"style": { "noNonNullAssertion": "off" },
 			"suspicious": { "noExplicitAny": "off" }
 		}
-	}
+	},
+	"overrides": [
+		{
+			"includes": ["test/**"],
+			"linter": {
+				"rules": {
+					"suspicious": { "noTemplateCurlyInString": "off" }
+				}
+			}
+		}
+	]
 }
