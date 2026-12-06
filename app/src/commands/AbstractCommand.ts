@@ -17,6 +17,8 @@ type ApplicationCommand =
 	| SlashCommandSubcommandsOnlyBuilder
 	| ContextMenuCommandBuilder
 
+type SubcommandHandler = (interaction: Discord.ChatInputCommandInteraction) => Promise<void>
+
 class AbstractCommand
 {
 	public static readonly enabled: boolean = false
@@ -32,6 +34,9 @@ class AbstractCommand
 
 	/** Application commands (interactions) */
 	public readonly applicationCommands: Set<ApplicationCommand> = new Set<ApplicationCommand>()
+
+	/** Handlers of chat input subcommands, by "subcommand" or "group subcommand" name */
+	public readonly subcommands: Map<string, SubcommandHandler> = new Map<string, SubcommandHandler>()
 
 	/** Components (interactions) */
 	public readonly componentIds: Set<string> = new Set<string>()
@@ -93,9 +98,42 @@ class AbstractCommand
 		throw new Error('You have to implement the method onMessage!')
 	}
 
+	/**
+	 * Run the handler of the subcommand, or override this method to handle the interaction
+	 * @param {Discord.CommandInteraction} interaction
+	 */
 	public async onCommandInteraction(interaction: Discord.CommandInteraction): Promise<void>
 	{
-		throw new Error('You have to implement the method onCommandInteraction!')
+		if (interaction.isChatInputCommand())
+		{
+			const subcommand = interaction.options.getSubcommand(false)
+			const group = interaction.options.getSubcommandGroup(false)
+			const handler = subcommand !== null
+				? this.subcommands.get(group !== null ? `${group} ${subcommand}` : subcommand)
+				: undefined
+
+			if (handler)
+			{
+				return handler.call(this, interaction)
+			}
+		}
+
+		throw new Error('You have to implement the method onCommandInteraction, or add a handler for this subcommand!')
+	}
+
+	/**
+	 * Handle a chat input subcommand with the given method
+	 * @param {string} name Subcommand name, prefixed by its group name and a space if it has one
+	 * @param handler Called with the interaction. For guildOnly commands, it can be typed as
+	 *                ChatInputCommandInteraction<'cached'>, as other interactions are rejected.
+	 */
+	protected addSubcommandHandler<Interaction extends Discord.ChatInputCommandInteraction = Discord.ChatInputCommandInteraction>(
+		name: string,
+		handler: (interaction: Interaction) => Promise<void>,
+	): this
+	{
+		this.subcommands.set(name, handler as SubcommandHandler)
+		return this
 	}
 
 	public async onComponentInteraction(interaction: Discord.MessageComponentInteraction): Promise<void>
