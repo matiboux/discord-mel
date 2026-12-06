@@ -112,8 +112,8 @@ abstract class AbstractState<DB extends IBaseDB>
 			fs.renameSync(stateBackupFile, stateBackupFile + '.' + (lastBackupNumber + 1))
 		}
 
-		// Save backup
-		const data = JSON.stringify(db, null, '\t')
+		// Save backup (serialize Map based types like when saving the state)
+		const data = JSON.stringify(serialize(db), null, '\t')
 		fs.writeFileSync(stateBackupFile, data)
 	}
 }
