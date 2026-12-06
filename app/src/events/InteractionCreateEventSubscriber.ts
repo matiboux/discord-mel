@@ -75,7 +75,7 @@ class InteractionCreateEventSubscriber extends AbstractEventSubscriber
 				// Reply to the interaction
 				interaction.reply({
 						content: this.mel.translator.translate(replyMessageKey, replyMessageArgs),
-						ephemeral: true,
+						flags: Discord.MessageFlags.Ephemeral,
 					})
 			}
 
