@@ -1,9 +1,15 @@
 name: Publish npm package
 
+# Publishing uses npm trusted publishing (OIDC): no npm token is stored in the repository.
+# The npm package settings must list this workflow (publish.yml) and the `npm` environment.
+
 on:
   # Triggers the workflow on published releases
   release:
     types: [ published ]
+
+  # Manual runs publish the version in app/package.json of the selected ref
+  workflow_dispatch:
 
 jobs:
   publish:
@@ -12,10 +18,16 @@ jobs:
     # Runs on Ubuntu
     runs-on: ubuntu-latest
 
+    # Deployment environment, linking to the published version on npm
+    environment:
+      name: npm
+      url: ${{ steps.package.outputs.url }}
+
     # Permissions
     permissions:
-      packages: write
       contents: read
+      # Required to get the OIDC token for npm trusted publishing
+      id-token: write
 
     # Maximum run time in minutes before the job is canceled
     timeout-minutes: 10
@@ -29,12 +41,12 @@ jobs:
       - name: Setup Node
         uses: ./.github/actions/setup-node
 
-      # Setup to publish to npm
-      - name: Configure npm registry
-        uses: actions/setup-node@v7
-        with:
-          node-version: 24
-          registry-url: 'https://registry.npmjs.org'
+      - name: Get the package version
+        id: package
+        working-directory: app
+        run: |
+          version="$(node -p "require('./package.json').version")"
+          echo "url=https://www.npmjs.com/package/discord-mel/v/${version}" >> "$GITHUB_OUTPUT"
 
       - name: Build the project
         run: pnpm run build
@@ -43,5 +55,3 @@ jobs:
       - name: Publish the project
         run: pnpm publish --no-git-checks
         working-directory: app
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
