@@ -5,6 +5,9 @@ import AbstractCommand from './commands/AbstractCommand.js'
 import CommandsCollection from './commands/CommandsCollection.js'
 import AbstractConfig, { AbstractContext, Global, Guild, Guilds } from './config/AbstractConfig.js'
 import AbstractConfigType from './config/types/AbstractConfigType.js'
+import AbstractEventSubscriber from './events/AbstractEventSubscriber.js'
+import EventSubscriber from './events/EventSubscriber.js'
+import SubscribedEventsType from './events/SubscribedEventsType.js'
 import ISerialize from './functions/ISerialize.js'
 import IUnserialize from './functions/IUnserialize.js'
 import serialize from './functions/serialize.js'
@@ -62,6 +65,11 @@ export
 	AbstractConfig,
 	AbstractConfigType,
 	config,
+
+	// Events
+	AbstractEventSubscriber,
+	EventSubscriber,
+	SubscribedEventsType,
 
 	// Serialization
 	ISerialize,
