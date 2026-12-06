@@ -1,6 +1,7 @@
 import fs from 'fs'
 
 import __abspath from '../__abspath.js'
+import expandEnv from '../functions/expandEnv.js'
 import serialize from '../functions/serialize.js'
 import unserialize from '../functions/unserialize.js'
 import IConfig from './IConfig.js'
@@ -42,7 +43,8 @@ abstract class AbstractConfig implements IConfig
 	{
 		if (configFile)
 		{
-			const config = JSON.parse(fs.readFileSync(configFile, { encoding: charset }))
+			// Expand ${VAR} placeholders so that secrets can come from the environment
+			const config = expandEnv(JSON.parse(fs.readFileSync(configFile, { encoding: charset })))
 			unserialize(this, config)
 
 			this.onConfigLoaded()
