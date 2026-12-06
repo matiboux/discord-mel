@@ -245,7 +245,9 @@ class Mel
 
 		if (!token)
 		{
-			return Promise.reject()
+			const error = new Error(this.translator.translate('login.no_token'))
+			this.logger.error(error.message)
+			return Promise.reject(error)
 		}
 
 		this.rest = new REST({ version: '10' }).setToken(token)
