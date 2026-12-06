@@ -32,6 +32,8 @@ abstract class AbstractConfig implements IConfig
 
 	public commandsDir?: string
 
+	public commandsScope?: 'guild' | 'global'
+
 	public global: Global = new Global()
 	public guildDefault: Guild = new Guild()
 	public guilds: Guilds = new Guilds()

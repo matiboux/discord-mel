@@ -30,19 +30,34 @@ class ReadyEventSubscriber extends AbstractEventSubscriber
 				'%user%': this.mel.client.user?.tag
 			}))
 
+		if (this.mel.config.commandsScope === 'global')
+		{
+			// Global commands are available in every guild, including the ones joined later
+			this.registerCommands()
+			return
+		}
+
 		// Register slash commands in guilds
 		this.mel.client.guilds.fetch()
-			.then(guilds => guilds.forEach(guild => { this.registerGuildCommands(guild.id) }))
+			.then(guilds => guilds.forEach(guild => { this.registerCommands(guild.id) }))
 			.catch(error => this.mel.logger.warn(error))
 	}
 
 	public onGuildCreate(guild: Discord.Guild)
 	{
+		if (this.mel.config.commandsScope === 'global')
+		{
+			return
+		}
+
 		// Register slash commands in guilds joined after the bot is ready
-		this.registerGuildCommands(guild.id)
+		this.registerCommands(guild.id)
 	}
 
-	protected registerGuildCommands(guildId: string)
+	/**
+	 * Register the application commands in a guild, or globally without guild
+	 */
+	protected registerCommands(guildId?: string)
 	{
 		const clientId = this.mel.client.user?.id
 		if (!this.mel.rest || !clientId)
@@ -57,17 +72,20 @@ class ReadyEventSubscriber extends AbstractEventSubscriber
 					.forEach(slashCommand => { slashCommands.push(slashCommand.toJSON()) })
 			})
 
-		this.mel.rest.put(Routes.applicationGuildCommands(clientId, guildId),
-		                  { body: slashCommands })
+		const [route, scope] = guildId !== undefined
+			? [Routes.applicationGuildCommands(clientId, guildId), 'guild']
+			: [Routes.applicationCommands(clientId), 'global']
+
+		this.mel.rest.put(route, { body: slashCommands })
 			.then(() =>
 				{
-					this.mel.logger.info(this.mel.translator.translate('commands.guild.registered', {
+					this.mel.logger.info(this.mel.translator.translate(`commands.${scope}.registered`, {
 							'%count%': slashCommands.length
 						}))
 				})
 			.catch(error =>
 				{
-					this.mel.logger.error(this.mel.translator.translate('commands.guild.fail', {
+					this.mel.logger.error(this.mel.translator.translate(`commands.${scope}.fail`, {
 							'%count%': slashCommands.length
 						}))
 
