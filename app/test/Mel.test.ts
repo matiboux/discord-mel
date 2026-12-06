@@ -6,7 +6,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import { Bot } from '../src/index.js'
 import Mel from '../src/Mel.js'
-import { configDir } from './helpers.js'
+import { configDir, silentLogger } from './helpers.js'
 
 const { ApplicationFlags, GatewayIntentBits } = Discord
 
@@ -95,5 +95,22 @@ describe('Mel', () =>
 				bot.hooks.get('ready').add(ready)
 				bot.client.emit(Discord.Events.ClientReady, bot.client as Discord.Client<true>)
 				expect(ready).toHaveBeenCalled()
+			})
+	})
+
+describe('Mel options', () =>
+	{
+		it('uses the given logger as is', () =>
+			{
+				const logger = silentLogger()
+				const bot = new Mel({ appPath: configDir({}), logger })
+				expect(bot.logger).toBe(logger)
+				expect(() => bot.logger.info('message')).not.toThrow()
+			})
+
+		it('overrides the config file with the config option', () =>
+			{
+				const bot = new Mel({ appPath: configDir({ token: 'file', prefix: '!' }), logLevel: 'FATAL', config: { token: 'option' } as any })
+				expect(bot.config.token).toBe('option')
 			})
 	})

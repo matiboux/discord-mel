@@ -92,8 +92,10 @@ class Mel
 
 	public constructor(userOptions: IOptions, discordJsOptions?: Discord.ClientOptions)
 	{
-		// Client options are passed as is to discord.js, keep them out of the Mel options
-		const { intents, optionalIntents, ...melOptions } = userOptions
+		// Client options are passed as is to discord.js, keep them out of the Mel options.
+		// The logger and config objects are also kept as is: copying them into the
+		// options would turn them into plain objects, without their methods.
+		const { intents, optionalIntents, logger: optionLogger, config: optionConfig, ...melOptions } = userOptions
 		this.optionalIntents = new Discord.IntentsBitField(optionalIntents ?? 0)
 		const clientOptions: Discord.ClientOptions = {
 			...discordJsOptions,
@@ -121,12 +123,7 @@ class Mel
 		}
 		this.config.loadConfigFile(options.configPath)
 
-		const optionConfig = options.config
-		const optionLogger = options.logger
-
 		// Merge configuration with options
-		delete options.config
-		delete options.logger
 		unserialize(this.config, options)
 
 		// Override configuration
