@@ -34,6 +34,8 @@ import MessageComponentListenerRegister from './listeners/register/MessageCompon
 import MessageListenerRegister from './listeners/register/MessageListenerRegister.js'
 import MessageReactionListenerRegister from './listeners/register/MessageReactionListenerRegister.js'
 import Mel from './Mel.js'
+import AbstractService from './services/AbstractService.js'
+import ServicesManager from './services/ServicesManager.js'
 import AbstractState from './state/AbstractState.js'
 import AbstractDB from './state/db/AbstractDB.js'
 import IBaseDB from './state/db/IBaseDB.js'
@@ -117,6 +119,10 @@ export
 	MessageComponentListenerRegister,
 	MessageListenerRegister,
 	MessageReactionListenerRegister,
+
+	// Services
+	AbstractService,
+	ServicesManager,
 
 	// Translator
 	Translator,
