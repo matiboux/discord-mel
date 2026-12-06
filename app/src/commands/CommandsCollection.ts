@@ -35,37 +35,37 @@ class CommandsCollection extends Collection<string, AbstractCommand>
 	public async onMessage(commandName: string, message: Discord.Message, args: string): Promise<void>
 	{
 		const command = this.find(cmd => cmd.commandAliases.has(commandName))
+		if (!command)
+		{
+			// Any message starting with the prefix looks like a command: unknown ones are not errors
+			this.bot.logger.debug(this.bot.translator.translate('commands.run.not_found', {
+					'%name%': commandName
+				}), this.constructor.name)
+			return
+		}
+
 		let commandExecuted = false
 
-		if (command)
+		if (!command.isEnabled(message))
 		{
-			if (!command.isEnabled(message))
-			{
-				command.onNotEnabled(message)
-			}
-			else if (!command.isAllowed(message))
-			{
-				command.onNotAllowed(message)
-			}
-			else
-			{
-				try
-				{
-					await command.onMessage(message, args)
-					commandExecuted = true
-				}
-				catch (error)
-				{
-					command.onError(message)
-					this.bot.logger.error(error, this.constructor.name)
-				}
-			}
+			command.onNotEnabled(message)
+		}
+		else if (!command.isAllowed(message))
+		{
+			command.onNotAllowed(message)
 		}
 		else
 		{
-			this.bot.logger.warn(this.bot.translator.translate('commands.run.not_found', {
-					'%name%': commandName
-				}), this.constructor.name)
+			try
+			{
+				await command.onMessage(message, args)
+				commandExecuted = true
+			}
+			catch (error)
+			{
+				command.onError(message)
+				this.bot.logger.error(error, this.constructor.name)
+			}
 		}
 
 		if (!commandExecuted)
