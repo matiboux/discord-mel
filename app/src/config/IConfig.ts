@@ -17,6 +17,8 @@ interface IConfig
 
 	statePath?: string
 	stateFile?: string
+	/** Number of state backups kept, including the latest one (0 for none); unlimited if unset */
+	stateBackups?: number
 
 	translationsDir?: string
 	defaultLanguage?: string

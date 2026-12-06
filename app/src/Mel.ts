@@ -165,7 +165,7 @@ class Mel
 		{
 			this.config.statePath = path.join(this.config.absPath, this.config.stateFile)
 		}
-		this.state = new Mel.Services.State(this.config.statePath)
+		this.state = new Mel.Services.State(this.config.statePath, undefined, this.config.stateBackups)
 
 		// Initialize client
 		this.client = new Discord.Client(clientOptions)

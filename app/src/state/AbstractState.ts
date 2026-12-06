@@ -16,9 +16,13 @@ abstract class AbstractState<DB extends IBaseDB>
 
 	protected accessed = false
 
-	public constructor(stateFile?: string, charset: BufferEncoding = 'utf8')
+	/** Number of backups kept, including the latest one; unlimited if undefined */
+	protected maxBackups?: number
+
+	public constructor(stateFile?: string, charset: BufferEncoding = 'utf8', maxBackups?: number)
 	{
 		this.stateFile = stateFile
+		this.maxBackups = maxBackups
 
 		// Initialize properties
 		this.initProperties()
@@ -89,11 +93,14 @@ abstract class AbstractState<DB extends IBaseDB>
 		if (!this.stateFile)
 			throw new Error('State file not found')
 
+		if (this.maxBackups !== undefined && this.maxBackups <= 0)
+			return; // Backups are disabled
+
 		const stateBasename = path.basename(this.stateFile)
 		const stateBackupFile = this.stateFile + '.bak'
 		const stateBackupBasename = stateBasename + '.bak'
 		let backupExists = false
-		let lastBackupNumber = 0
+		const backupNumbers: number[] = []
 		fs.readdirSync(path.dirname(this.stateFile))
 			.forEach(file =>
 				{
@@ -104,13 +111,26 @@ abstract class AbstractState<DB extends IBaseDB>
 					else if (file.startsWith(stateBasename + '.bak.'))
 					{
 						const backupNumber = parseInt(file.replace(/^.*\.bak\./, ''))
-						if (backupNumber > lastBackupNumber)
-							lastBackupNumber = backupNumber
+						if (!Number.isNaN(backupNumber))
+							backupNumbers.push(backupNumber)
 					}
 				})
+		backupNumbers.sort((a, b) => a - b)
 		if (backupExists)
 		{
-			fs.renameSync(stateBackupFile, stateBackupFile + '.' + (lastBackupNumber + 1))
+			const backupNumber = (backupNumbers[backupNumbers.length - 1] ?? 0) + 1
+			fs.renameSync(stateBackupFile, stateBackupFile + '.' + backupNumber)
+			backupNumbers.push(backupNumber)
+		}
+
+		// Delete the oldest numbered backups, the new backup counting as one
+		if (this.maxBackups !== undefined)
+		{
+			const excess = backupNumbers.length - (this.maxBackups - 1)
+			for (const backupNumber of backupNumbers.slice(0, Math.max(0, excess)))
+			{
+				fs.rmSync(`${stateBackupFile}.${backupNumber}`, { force: true })
+			}
 		}
 
 		// Save backup (serialize Map based types like when saving the state)

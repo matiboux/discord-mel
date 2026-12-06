@@ -54,3 +54,32 @@ describe('AbstractState', () =>
 				expect(backup.listeners.l1).toMatchObject({ type: 'message' })
 			})
 	})
+
+describe('state backups', () =>
+	{
+		/** Start a bot state n times on the same state file, returns the backup files */
+		function restart(times: number, maxBackups?: number): string[]
+		{
+			const dir = tempDir()
+			const stateFile = path.join(dir, 'state.json')
+			for (let i = 0; i < times; ++i)
+				new DefaultState(stateFile, 'utf8', maxBackups)
+			return fs.readdirSync(dir).filter(file => file !== 'state.json').sort()
+		}
+
+		it('keeps every backup by default', () =>
+			{
+				expect(restart(4)).toEqual(['state.json.bak', 'state.json.bak.1', 'state.json.bak.2'])
+			})
+
+		it('keeps only the most recent backups', () =>
+			{
+				expect(restart(6, 3)).toEqual(['state.json.bak', 'state.json.bak.3', 'state.json.bak.4'])
+				expect(restart(4, 1)).toEqual(['state.json.bak'])
+			})
+
+		it('writes no backup when disabled', () =>
+			{
+				expect(restart(3, 0)).toEqual([])
+			})
+	})

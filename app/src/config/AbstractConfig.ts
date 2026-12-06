@@ -26,6 +26,7 @@ abstract class AbstractConfig implements IConfig
 
 	public statePath?: string
 	public stateFile?: string
+	public stateBackups?: number
 
 	public translationsDir?: string
 	public defaultLanguage?: string = 'en'
