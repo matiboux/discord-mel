@@ -1,16 +1,17 @@
-.PHONY: help install update build lint lint-fix lint-docker audit secrets ci
+.PHONY: help install update build test lint lint-fix lint-docker audit secrets ci
 
 help:
 	@printf '%s\n' \
 		'install     Install dependencies' \
 		'update      Update dependencies' \
 		'build       Build the application' \
+		'test        Run the tests' \
 		'lint        Lint source code' \
 		'lint-fix    Lint source code and apply fixes' \
 		'lint-docker Lint Dockerfiles' \
 		'audit       Audit Node dependencies' \
 		'secrets     Scan git history for secrets' \
-		'ci          Run build, lint, audit, and secrets scan'
+		'ci          Run build, test, lint, audit, and secrets scan'
 
 install:
 	@cd app && pnpm install --frozen-lockfile
@@ -20,6 +21,9 @@ update:
 
 build:
 	@cd app && pnpm run build
+
+test:
+	@cd app && pnpm run test
 
 lint:
 	@sh scripts/check_node_lint.sh
@@ -36,4 +40,4 @@ audit:
 secrets:
 	@sh scripts/check_secrets_scan.sh
 
-ci: build lint lint-docker audit secrets
+ci: build test lint lint-docker audit secrets
