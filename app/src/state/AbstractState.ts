@@ -65,7 +65,7 @@ abstract class AbstractState<DB extends IBaseDB>
 		// Save changes
 		this.accessed = true
 		if (this.stateFile)
-			this.save()
+			await this.save()
 	}
 
 	public async save(forceSave = false): Promise<void>
