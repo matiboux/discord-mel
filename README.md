@@ -33,6 +33,14 @@ bot.start()
 You'll need to create the `config.json`.
 See the [`config.default.json`](config.default.json) file as an example.
 
+String values in the configuration file can reference environment variables
+with `${VAR}` or `${VAR:-default}`, so that secrets stay out of the file:
+```json
+{
+  "token": "${DISCORD_TOKEN}"
+}
+```
+
 
 ## Development
 
