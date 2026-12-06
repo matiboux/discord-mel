@@ -1,6 +1,7 @@
 login:
   ready: Logged in as %user%!
   fail: 'Failed to start the bot: %reason%'
+  no_token: 'Failed to start the bot: no token was provided.'
 
 events:
   discordjs:
