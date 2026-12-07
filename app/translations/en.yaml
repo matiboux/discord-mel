@@ -56,6 +56,8 @@ commands:
     not_allowed: 'Tried to execute an unallowed command: %name%'
     error: 'There was an error while executing the command: %name%'
     failed: 'The command was not executed.'
+  autocomplete:
+    fail: 'Failed to autocomplete an option of the command %name%.'
   reply:
     not_allowed: You are not allowed to execute this command.
     error: There was an error while executing this command!
@@ -70,7 +72,6 @@ interaction:
       reply: 'Interactions are disabled in this channel.'
     context: 'Interactions are disabled in this context.'
   unknown: 'Unknown interaction triggered: %type%'
-  not_supported: 'Interaction type not supported: %type%'
 
 listeners:
   registeredAll: Registered %count% listeners from the state.
