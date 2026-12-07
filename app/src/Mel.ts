@@ -492,6 +492,11 @@ class Mel
 		const service = new serviceClass(serviceName, serviceConfig, this)
 		this.services.add(service)
 
+		// Logged before enabling, with the name used by the enabled and disabled logs
+		this.logger.info(this.translator.translate('services.loaded', {
+				'%name%': serviceName,
+			}), 'Services')
+
 		if (enableNowOrHook === true)
 		{
 			// Force enabling the service immediately
@@ -510,10 +515,6 @@ class Mel
 				service.enable()
 			}
 		}
-
-		this.logger.info(this.translator.translate('services.loaded', {
-				'%name%': serviceClass.name,
-			}), 'Services')
 	}
 }
 
