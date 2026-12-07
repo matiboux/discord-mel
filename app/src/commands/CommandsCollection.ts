@@ -164,11 +164,40 @@ class CommandsCollection extends Collection<string, AbstractCommand>
 		}
 	}
 
+	/**
+	 * Route an autocomplete interaction to the command's onAutocompleteInteraction.
+	 * Autocomplete cannot show a message: when the command is unknown, not enabled, not allowed,
+	 * fails, or does not respond, an empty list of choices is sent.
+	 */
 	public async onAutocompleteInteraction(interaction: Discord.AutocompleteInteraction): Promise<void>
 	{
-		this.bot.logger.error(this.bot.translator.translate('interaction.not_supported', {
-				'%type%': interaction.type
-			}), this.constructor.name, new Error('Autocomplete interaction not supported'))
+		const command = this.find(cmd => Array.from(cmd.applicationCommands.values()).some(app => app.name === interaction.commandName))
+
+		if (!command)
+		{
+			this.bot.logger.warn(this.bot.translator.translate('commands.run.not_found', {
+					'%name%': interaction.commandName
+				}), this.constructor.name)
+		}
+		else if (command.isEnabled(interaction) && command.isAllowed(interaction))
+		{
+			try
+			{
+				await command.onAutocompleteInteraction(interaction)
+			}
+			catch (error)
+			{
+				this.bot.logger.error(this.bot.translator.translate('commands.autocomplete.fail', {
+						'%name%': interaction.commandName
+					}), this.constructor.name, error instanceof Error ? error : new Error(String(error)))
+			}
+		}
+
+		if (!interaction.responded)
+		{
+			await interaction.respond([])
+				.catch(error => this.bot.logger.error(error, this.constructor.name))
+		}
 	}
 }
 
